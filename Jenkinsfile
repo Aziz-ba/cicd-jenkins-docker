@@ -34,6 +34,10 @@ post {
             // Ensure Docker registry session is cleared regardless of pipeline success or failure
             sh 'docker logout'
         }
+        failure {
+            // Roll back Kubernetes deployment on pipeline failure
+            sh 'kubectl rollout undo deployment/app'
+        }
     }
 }
 
