@@ -11,6 +11,11 @@ pipeline {
             }
         }
 
+        stage('Run Tests') {
+            steps {
+                sh 'cd nodeapp && npm install && npm test'
+            }
+        }
         stage('Build docker image') {
             steps {  
                 sh 'docker build -t alfredogames26123/nodeapp:$BUILD_NUMBER .'
